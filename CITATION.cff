@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this code, data or protocol, please cite the paper below. Author names, DOI and proceedings details will be added with the camera-ready version."
+title: "Sick, Sleepy, or Spent? Separating Cybersickness from Sopite and Fatigue in Shift-Length XR: code, data and core protocol"
+type: software
+license: CC-BY-4.0
+version: 0.1.0
+date-released: 2026-12-07
+authors:
+  - name: "Anonymous authors (under review)"
+preferred-citation:
+  type: conference-paper
+  title: "Sick, Sleepy, or Spent? Separating Cybersickness from Sopite and Fatigue in Shift-Length XR"
+  authors:
+    - name: "Anonymous authors (under review)"
+  collection-title: "SLEEP-XR 2027 workshop, IEEE VR 2027, Melbourne (https://sleep-xr.com/)"
+  year: 2027
+  notes: "Submitted 7 December 2026; under review. Replace this entry with the published reference at camera-ready."

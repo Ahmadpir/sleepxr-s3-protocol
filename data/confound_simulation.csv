@@ -1,0 +1,5 @@
+shift,estimator,mean,lo,hi
+day 08:00–16:00,"pre-post, XR only",0.377,-0.159,0.903
+day 08:00–16:00,difference-in-differences,-1.003,-1.788,-0.248
+night 22:00–06:00,"pre-post, XR only",-6.081,-6.612,-5.551
+night 22:00–06:00,difference-in-differences,-0.997,-1.730,-0.280

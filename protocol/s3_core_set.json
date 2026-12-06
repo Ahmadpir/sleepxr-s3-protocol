@@ -1,0 +1,146 @@
+{
+  "name": "S3 core protocol (Sick-Sleepy-Spent), v0.1 draft for discussion at SLEEP-XR 2027",
+  "design_rules": [
+    "Pair every XR session with a matched non-XR control session (same tasks, clock times and shift type), within subjects where feasible.",
+    "Schedule by clock time, treat day vs. night shift as a factor, and record time awake and the last main sleep; never infer circadian phase from time on task.",
+    "Give both arms the identical probe schedule: each probe is also a micro-break.",
+    "Use the same external PVT device in both arms, score lapses as change from each participant's own baseline, and log every HMD-off interval.",
+    "Pre-register stop rules and the end-of-session fitness-for-duty rule."
+  ],
+  "measures": [
+    {
+      "id": "pre",
+      "label": "Pre: sleep diary, time awake, MCTQ-Shift, MSSQ-short",
+      "construct": "moderators",
+      "times_h": [
+        -0.5
+      ],
+      "instruments": [
+        "Consensus Sleep Diary items",
+        "MCTQ-Shift",
+        "MSSQ-short"
+      ]
+    },
+    {
+      "id": "micro",
+      "label": "Micro-probe (<=30 s): FMS, KSS, eye & neck 0-10",
+      "construct": "SICK, SLEEPY, SPENT",
+      "times_h": [
+        0.0,
+        0.5,
+        1.0,
+        1.5,
+        2.0,
+        2.5,
+        3.0,
+        3.5,
+        4.0,
+        4.5,
+        5.0,
+        5.5,
+        6.0,
+        6.5,
+        7.0,
+        7.5,
+        8.0,
+        8.5,
+        9.0,
+        9.5
+      ],
+      "instruments": [
+        "FMS (0-20)",
+        "KSS (1-9)",
+        "eye strain NRS (0-10)",
+        "neck/shoulder NRS (0-10)"
+      ]
+    },
+    {
+      "id": "hourly",
+      "label": "Hourly (~4 min): MSAQ sopite items + PVT-B",
+      "construct": "SLEEPY (sopite), vigilance",
+      "times_h": [
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0
+      ],
+      "instruments": [
+        "MSAQ sopite-related subscale (4 items)",
+        "PVT-B (3 min), external device"
+      ]
+    },
+    {
+      "id": "ssq",
+      "label": "SSQ (comparability with prior work)",
+      "construct": "legacy composite",
+      "times_h": [
+        0.0,
+        8.0
+      ],
+      "instruments": [
+        "SSQ (16 items)"
+      ]
+    },
+    {
+      "id": "after",
+      "label": "Aftereffects & fitness-for-duty check",
+      "construct": "safety",
+      "times_h": [
+        8.0,
+        8.5,
+        9.0,
+        9.5
+      ],
+      "instruments": [
+        "postural check",
+        "KSS + PVT-B decision rule"
+      ]
+    },
+    {
+      "id": "log",
+      "label": "Device log (HMD state, display luminance, frame rate, locomotion)",
+      "construct": "exposure",
+      "times_h": "continuous",
+      "instruments": [
+        "system log"
+      ]
+    },
+    {
+      "id": "optional",
+      "label": "Optional objective sopite markers",
+      "construct": "SLEEPY (sopite)",
+      "times_h": "continuous",
+      "instruments": [
+        "blink duration / eyelid closure (if eye tracking)",
+        "yawning counts"
+      ]
+    }
+  ],
+  "data_dictionary": {
+    "site_id": "string",
+    "participant_id": "string (pseudonymous)",
+    "session_id": "string",
+    "condition": "XR | CONTROL",
+    "device": "string (model, firmware)",
+    "shift_type": "day | evening | night",
+    "clock_time": "ISO 8601 with UTC offset",
+    "min_since_session_start": "number",
+    "hours_awake": "number",
+    "last_main_sleep_h": "number",
+    "probe_id": "micro | hourly | ssq | after | pre",
+    "measure": "e.g. FMS, KSS, MSAQ_sopite, PVT_lapses, PVT_meanRT, SSQ_TS, EYE_NRS, NECK_NRS",
+    "value": "number",
+    "hmd_on": "boolean",
+    "locomotion": "string",
+    "fps_mean": "number",
+    "display_luminance_nits": "number",
+    "notes": "string"
+  },
+  "primary_estimand": "XR-attributable change per construct = difference-in-differences of (XR - control) x time-on-task at matched clock times, per participant."
+}

@@ -1,0 +1,4 @@
+# Normalise line endings so generated CSV/JSON/TeX files diff cleanly across platforms
+* text=auto eol=lf
+*.pdf binary
+*.png binary
