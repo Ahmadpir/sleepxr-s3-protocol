@@ -93,18 +93,18 @@ def _arrow(ax, p0, p1, color=INK2, ls="-", lw=0.8, rad=0.0, head=5):
 # Figure 1: the S3 (Sick-Sleepy-Spent) model
 # ---------------------------------------------------------------------------------------
 def figure1_s3_model() -> None:
-    fig, ax = plt.subplots(figsize=(3.45, 2.75))
+    fig, ax = plt.subplots(figsize=(3.45, 2.95))
     ax.set_xlim(0, 1)
     ax.set_ylim(0, 1)
     ax.axis("off")
 
     # Moderators bar (acts on all three streams)
     _box(ax, 0.10, 0.875, 0.89, 0.12, edge=BASELINE, fill=NEUTRAL_FILL)
-    ax.text(0.545, 0.962, "Moderators", ha="center", va="center", fontsize=6.4, weight="bold", color=INK)
+    ax.text(0.545, 0.962, "Moderators", ha="center", va="center", fontsize=6.8, weight="bold", color=INK)
     ax.text(0.545, 0.907,
             "prior sleep & time awake · circadian phase (shift) · susceptibility\n"
-            "habituation history · content & device (locomotion, VAC, HMD mass)",
-            ha="center", va="center", fontsize=4.8, color=INK2, linespacing=1.3)
+            "adaptation history · content & device (locomotion, VAC, HMD mass)",
+            ha="center", va="center", fontsize=5.6, color=INK2, linespacing=1.3)
 
     streams = [
         ("SICK", SICK, 0.615, ["nausea, disorientation", "(sensory conflict)"], "may re-rise; adapts over days"),
@@ -116,23 +116,23 @@ def figure1_s3_model() -> None:
     x0, w, h = 0.10, 0.47, 0.215
     for name, col, y, desc, dyn in streams:
         _box(ax, x0, y, w, h, edge=col, fill="white", lw=1.0, bar=col)
-        ax.text(x0 + 0.035, y + h - 0.040, name, ha="left", va="center", fontsize=6.8, weight="bold", color=INK)
-        ax.text(x0 + 0.035, y + h - 0.092, desc[0], ha="left", va="center", fontsize=5.1, color=INK2)
-        ax.text(x0 + 0.035, y + h - 0.135, desc[1], ha="left", va="center", fontsize=5.1, color=INK2)
-        ax.text(x0 + 0.035, y + h - 0.182, dyn, ha="left", va="center", fontsize=5.1, color=INK, style="italic")
+        ax.text(x0 + 0.035, y + h - 0.040, name, ha="left", va="center", fontsize=7.2, weight="bold", color=INK)
+        ax.text(x0 + 0.035, y + h - 0.092, desc[0], ha="left", va="center", fontsize=5.7, color=INK2)
+        ax.text(x0 + 0.035, y + h - 0.135, desc[1], ha="left", va="center", fontsize=5.7, color=INK2)
+        ax.text(x0 + 0.035, y + h - 0.182, dyn, ha="left", va="center", fontsize=5.7, color=INK, style="italic")
 
     _arrow(ax, (0.335, 0.875), (0.335, 0.832), color=MUTED, lw=0.7)
 
     # Cross-stream links in the gaps (labels to the left of the arrows)
     _arrow(ax, (0.50, 0.613), (0.50, 0.562), color=SLEEPY, ls=(0, (2, 1.3)), lw=0.9)
-    ax.text(0.485, 0.588, "sopite", ha="right", va="center", fontsize=5.0, color=INK2, style="italic")
+    ax.text(0.485, 0.588, "sopite", ha="right", va="center", fontsize=5.5, color=INK2, style="italic")
     _arrow(ax, (0.50, 0.292), (0.50, 0.343), color=MUTED, ls=(0, (2, 1.3)), lw=0.8)
-    ax.text(0.485, 0.318, "compounds", ha="right", va="center", fontsize=5.0, color=INK2, style="italic")
+    ax.text(0.485, 0.318, "compounds", ha="right", va="center", fontsize=5.5, color=INK2, style="italic")
 
     # The SSQ composite pools items from all three streams
     ax.plot([0.082, 0.064, 0.064, 0.082], [0.80, 0.80, 0.09, 0.09], color=INK2, lw=0.7)
     ax.text(0.036, 0.445, "SSQ total pools items from all three", rotation=90, ha="center",
-            va="center", fontsize=5.0, color=INK2)
+            va="center", fontsize=5.5, color=INK2)
 
     # Bus: every stream feeds every outcome
     bus_x = 0.635
@@ -148,9 +148,9 @@ def figure1_s3_model() -> None:
     ox, ow = 0.695, 0.295
     for y, t1, t2 in outcomes:
         _box(ax, ox, y, ow, h, edge=BASELINE, fill="white", lw=0.9)
-        ax.text(ox + ow / 2, y + h * 0.70, t1, ha="center", va="center", fontsize=5.8, weight="bold", color=INK)
-        ax.text(ox + ow / 2, y + h * 0.43, t2[0], ha="center", va="center", fontsize=5.1, color=INK2)
-        ax.text(ox + ow / 2, y + h * 0.23, t2[1], ha="center", va="center", fontsize=5.1, color=INK2)
+        ax.text(ox + ow / 2, y + h * 0.70, t1, ha="center", va="center", fontsize=6.2, weight="bold", color=INK)
+        ax.text(ox + ow / 2, y + h * 0.43, t2[0], ha="center", va="center", fontsize=5.7, color=INK2)
+        ax.text(ox + ow / 2, y + h * 0.23, t2[1], ha="center", va="center", fontsize=5.7, color=INK2)
         _arrow(ax, (bus_x, y + h / 2), (ox - 0.004, y + h / 2), color=INK2, lw=0.7)
 
     _save(fig, "fig1_s3_model")
@@ -282,18 +282,18 @@ def figure2_protocol() -> None:
     ax.set_xlim(WAKE_H, WAKE_H + 24.0)
     ax.set_ylim(3.0, 16.0)
     ax.set_yticks([4, 7, 10, 13, 16])
-    ax.set_ylabel("predicted alertness (TPM, 1\u201321)", fontsize=5.8)
+    ax.set_ylabel("predicted alertness (TPM points, 1\u201321 scale)", fontsize=5.8)
     ax.set_xlabel("clock time after waking at 07:00 (no nap)", fontsize=5.8)
     for sp in ("top", "right"):
         ax.spines[sp].set_visible(False)
-    ax.set_title("(a) Alertness drift an 8-h session brings with no XR effect", fontsize=6.4, loc="left",
+    ax.set_title("(a) Alertness change over an 8-h session with no XR effect", fontsize=6.4, loc="left",
                  color=INK, weight="bold")
 
     # ---- (b) sampling schedule -------------------------------------------------------------
     cs = core_set()
-    short = {"pre": "Pre: sleep diary, MCTQ-Shift, MSSQ", "micro": "30-s probe: FMS, KSS, eye, neck",
+    short = {"pre": "Pre: sleep diary, MCTQ-Shift, MSSQ-short", "micro": "30-s probe: FMS, KSS, eye, neck",
              "hourly": "Hourly: MSAQ sopite items + PVT-B", "ssq": "SSQ (comparability)",
-             "after": "Aftereffects, fitness for duty", "log": "Device log: HMD state, luminance, fps"}
+             "after": "Aftereffects & fitness-for-duty check", "log": "Device log: HMD state, luminance, fps"}
     rows = [r for r in cs["measures"] if r["id"] in short]   # optional markers are not drawn
     n = len(rows)
     for i, r in enumerate(rows):
@@ -458,6 +458,10 @@ def confound_simulation(n_part: int = 20, reps: int = 4000, seed: int = 2027) ->
     return pd.DataFrame(rows)
 
 
+PLAIN = {"pre-post, XR only": "XR session only (before vs. after)",
+         "difference-in-differences": "XR minus matched control"}
+
+
 def figure3_confound(conf: pd.DataFrame) -> None:
     fig = plt.figure(figsize=(7.05, 2.15))
     ax = fig.add_axes([0.06, 0.19, 0.42, 0.68])
@@ -465,19 +469,17 @@ def figure3_confound(conf: pd.DataFrame) -> None:
     starts = np.arange(8.0, 23.01, 0.25)
     for L, col, ls in ((4.0, SPENT, (0, (4, 1.6))), (8.0, INK, "-"), (12.0, SLEEPY, (0, (1.2, 1.2)))):
         d = tpm_alertness(starts + L) - tpm_alertness(starts)
-        ax.plot(starts, d, color=col, lw=1.3, ls=ls)
-        ax.text(starts[-1] + 0.15, d[-1], f"{int(L)} h", ha="left", va="center", fontsize=5.0, color=col)
+        ax.plot(starts, d, color=col, lw=1.3, ls=ls, label=f"{int(L)} h session")
     ds = np.arange(17.0, 23.01, 0.25)
     d_day = tpm_alertness(ds + 8.0, 14.5) - tpm_alertness(ds, 14.5)
-    ax.plot(ds, d_day, color=SICK, lw=1.3, ls=(0, (3, 1, 1, 1)))
-    ax.text(21.2, -6.9, "8 h after day sleep\n(wake 14:30)", ha="center", va="top", fontsize=4.8,
-            color=SICK)
+    ax.plot(ds, d_day, color=SICK, lw=1.3, ls=(0, (3, 1, 1, 1)), label="8 h session after day sleep (wake 14:30)")
+    ax.legend(fontsize=5.0, frameon=False, loc="lower left", handlelength=2.2)
     ax.axhline(0, color=BASELINE, lw=0.7)
-    ax.set_xlim(8, 24.4)
+    ax.set_xlim(8, 23.3)
     ax.set_xticks([8, 10, 12, 14, 16, 18, 20, 22])
     ax.set_xticklabels([_hhmm(t) for t in [8, 10, 12, 14, 16, 18, 20, 22]])
     ax.set_xlabel("session start (wake 07:00, no nap)", fontsize=5.8)
-    ax.set_ylabel("change in alertness (TPM units)", fontsize=5.8)
+    ax.set_ylabel("change in alertness (TPM points)", fontsize=5.8)
     ax.set_title("(a) Drift with no XR effect, by start time and length", fontsize=6.2, color=INK, loc="left",
                  weight="bold")
     # (b) estimates of a true XR effect of -1
@@ -489,9 +491,9 @@ def figure3_confound(conf: pd.DataFrame) -> None:
             r = conf[(conf["shift"] == sh) & (conf.estimator == est)].iloc[0]
             bx.errorbar(r["mean"], y, xerr=[[r["mean"] - r.lo], [r.hi - r["mean"]]], fmt=mk, color=col, ms=3.2,
                         elinewidth=1.0, capsize=1.5)
-            bx.text(r.hi + 0.2, y, f"{r['mean']:+.1f}", ha="left", va="center", fontsize=4.8, color=col)
+            bx.text(r.hi + 0.2, y, f"{r['mean']:+.1f}".replace("-", "\u2212"), ha="left", va="center", fontsize=4.8, color=col)
             yt.append(y)
-            yl.append(f"{sh}\n{est}")
+            yl.append(f"{sh}\n{PLAIN[est]}")
             y -= 1
         y -= 0.6
     bx.axvline(XR_TRUE_EFFECT, color=INK, lw=0.8, ls=(0, (3, 2)))
@@ -500,7 +502,7 @@ def figure3_confound(conf: pd.DataFrame) -> None:
     bx.set_yticklabels(yl, fontsize=4.6)
     bx.set_ylim(y + 0.4, 1.3)
     bx.set_xlim(-7.5, 2.0)
-    bx.set_xlabel("estimated XR effect over 8 h (TPM units)", fontsize=5.8)
+    bx.set_xlabel("estimated XR effect over 8 h (TPM points)", fontsize=5.8)
     bx.set_title("(b) What each estimator would report", fontsize=6.2, color=INK, loc="left", weight="bold")
     for a in (ax, bx):
         a.grid(color=GRID, lw=0.5)
