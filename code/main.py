@@ -50,8 +50,10 @@ GRID, BASELINE, NEUTRAL_FILL = "#e1e0d9", "#c3c2b7", "#f0efec"
 
 plt.rcParams.update(
     {
-        "font.family": "DejaVu Sans",
-        "font.size": 6.5,
+        "font.family": "serif",
+        "font.serif": ["Times New Roman", "Nimbus Roman", "DejaVu Serif"],
+        "mathtext.fontset": "stix",
+        "font.size": 6.2,
         "axes.edgecolor": BASELINE,
         "axes.labelcolor": INK2,
         "xtick.color": MUTED,
@@ -64,10 +66,17 @@ plt.rcParams.update(
 )
 
 
-def _save(fig, stem: str) -> None:
+# VGTC layout: one column is 3.334 in and the full text block 7.00 in wide. Figures are
+# drawn at exactly these sizes and saved untrimmed, so \includegraphics places them at
+# scale 1.0 and every label keeps its nominal point size.
+COL_W, TXT_W = 3.334, 7.00
+
+
+def _save(fig, stem: str, tight: bool = False) -> None:
     FIG_DIR.mkdir(parents=True, exist_ok=True)
+    kw = dict(bbox_inches="tight", pad_inches=0.02) if tight else {}
     for ext in ("pdf", "png"):
-        fig.savefig(FIG_DIR / f"{stem}.{ext}", bbox_inches="tight", pad_inches=0.02, facecolor="white")
+        fig.savefig(FIG_DIR / f"{stem}.{ext}", facecolor="white", **kw)
     plt.close(fig)
 
 
@@ -93,18 +102,22 @@ def _arrow(ax, p0, p1, color=INK2, ls="-", lw=0.8, rad=0.0, head=5):
 # Figure 1: the S3 (Sick-Sleepy-Spent) model
 # ---------------------------------------------------------------------------------------
 def figure1_s3_model() -> None:
-    fig, ax = plt.subplots(figsize=(3.45, 2.95))
-    ax.set_xlim(0, 1)
-    ax.set_ylim(0, 1)
+    fig, ax = plt.subplots(figsize=(COL_W, 2.86))
+    ax.set_position([0, 0, 1, 1])          # fill the canvas, no outer margins
+    ax.set_xlim(0.012, 1.004)
+    ax.set_ylim(0.055, 1.006)
     ax.axis("off")
 
-    # Moderators bar (acts on all three streams)
-    _box(ax, 0.10, 0.875, 0.89, 0.12, edge=BASELINE, fill=NEUTRAL_FILL)
-    ax.text(0.545, 0.962, "Moderators", ha="center", va="center", fontsize=6.8, weight="bold", color=INK)
-    ax.text(0.545, 0.907,
+    # Moderators bar (acts on all three streams). The box is tall enough for both
+    # lines of text to sit inside the frame at column width.
+    MOD_Y0, MOD_H = 0.848, 0.152
+    _box(ax, 0.10, MOD_Y0, 0.89, MOD_H, edge=BASELINE, fill=NEUTRAL_FILL)
+    ax.text(0.545, MOD_Y0 + MOD_H - 0.036, "Moderators", ha="center", va="center",
+            fontsize=8.0, weight="bold", color=INK)
+    ax.text(0.545, MOD_Y0 + 0.054,
             "prior sleep & time awake · circadian phase (shift) · susceptibility\n"
             "adaptation history · content & device (locomotion, VAC, HMD mass)",
-            ha="center", va="center", fontsize=5.6, color=INK2, linespacing=1.3)
+            ha="center", va="center", fontsize=6.3, color=INK2, linespacing=1.5)
 
     streams = [
         ("SICK", SICK, 0.615, ["nausea, disorientation", "(sensory conflict)"], "may re-rise; adapts over days"),
@@ -116,23 +129,23 @@ def figure1_s3_model() -> None:
     x0, w, h = 0.10, 0.47, 0.215
     for name, col, y, desc, dyn in streams:
         _box(ax, x0, y, w, h, edge=col, fill="white", lw=1.0, bar=col)
-        ax.text(x0 + 0.035, y + h - 0.040, name, ha="left", va="center", fontsize=7.2, weight="bold", color=INK)
-        ax.text(x0 + 0.035, y + h - 0.092, desc[0], ha="left", va="center", fontsize=5.7, color=INK2)
-        ax.text(x0 + 0.035, y + h - 0.135, desc[1], ha="left", va="center", fontsize=5.7, color=INK2)
-        ax.text(x0 + 0.035, y + h - 0.182, dyn, ha="left", va="center", fontsize=5.7, color=INK, style="italic")
+        ax.text(x0 + 0.035, y + h - 0.040, name, ha="left", va="center", fontsize=8.6, weight="bold", color=INK)
+        ax.text(x0 + 0.035, y + h - 0.092, desc[0], ha="left", va="center", fontsize=6.8, color=INK2)
+        ax.text(x0 + 0.035, y + h - 0.135, desc[1], ha="left", va="center", fontsize=6.8, color=INK2)
+        ax.text(x0 + 0.035, y + h - 0.182, dyn, ha="left", va="center", fontsize=6.6, color=INK, style="italic")
 
-    _arrow(ax, (0.335, 0.875), (0.335, 0.832), color=MUTED, lw=0.7)
+    _arrow(ax, (0.335, MOD_Y0), (0.335, 0.832), color=MUTED, lw=0.7)
 
     # Cross-stream links in the gaps (labels to the left of the arrows)
     _arrow(ax, (0.50, 0.613), (0.50, 0.562), color=SLEEPY, ls=(0, (2, 1.3)), lw=0.9)
-    ax.text(0.485, 0.588, "sopite", ha="right", va="center", fontsize=5.5, color=INK2, style="italic")
+    ax.text(0.485, 0.588, "sopite", ha="right", va="center", fontsize=6.3, color=INK2, style="italic")
     _arrow(ax, (0.50, 0.292), (0.50, 0.343), color=MUTED, ls=(0, (2, 1.3)), lw=0.8)
-    ax.text(0.485, 0.318, "compounds", ha="right", va="center", fontsize=5.5, color=INK2, style="italic")
+    ax.text(0.485, 0.318, "compounds", ha="right", va="center", fontsize=6.3, color=INK2, style="italic")
 
     # The SSQ composite pools items from all three streams
     ax.plot([0.082, 0.064, 0.064, 0.082], [0.80, 0.80, 0.09, 0.09], color=INK2, lw=0.7)
     ax.text(0.036, 0.445, "SSQ total pools items from all three", rotation=90, ha="center",
-            va="center", fontsize=5.5, color=INK2)
+            va="center", fontsize=6.1, color=INK2)
 
     # Bus: every stream feeds every outcome
     bus_x = 0.635
@@ -148,9 +161,9 @@ def figure1_s3_model() -> None:
     ox, ow = 0.695, 0.295
     for y, t1, t2 in outcomes:
         _box(ax, ox, y, ow, h, edge=BASELINE, fill="white", lw=0.9)
-        ax.text(ox + ow / 2, y + h * 0.70, t1, ha="center", va="center", fontsize=6.2, weight="bold", color=INK)
-        ax.text(ox + ow / 2, y + h * 0.43, t2[0], ha="center", va="center", fontsize=5.7, color=INK2)
-        ax.text(ox + ow / 2, y + h * 0.23, t2[1], ha="center", va="center", fontsize=5.7, color=INK2)
+        ax.text(ox + ow / 2, y + h * 0.70, t1, ha="center", va="center", fontsize=7.4, weight="bold", color=INK)
+        ax.text(ox + ow / 2, y + h * 0.43, t2[0], ha="center", va="center", fontsize=6.8, color=INK2)
+        ax.text(ox + ow / 2, y + h * 0.23, t2[1], ha="center", va="center", fontsize=6.8, color=INK2)
         _arrow(ax, (bus_x, y + h / 2), (ox - 0.004, y + h / 2), color=INK2, lw=0.7)
 
     _save(fig, "fig1_s3_model")
@@ -257,16 +270,16 @@ def core_set() -> dict:
 
 
 def figure2_protocol() -> None:
-    fig = plt.figure(figsize=(7.05, 2.3))
+    fig = plt.figure(figsize=(TXT_W, 2.30))
     # explicit axes: (a) curves | label column | (b) schedule
-    ax = fig.add_axes([0.035, 0.18, 0.395, 0.70])
-    bx = fig.add_axes([0.700, 0.18, 0.292, 0.70])
+    ax = fig.add_axes([0.058, 0.20, 0.372, 0.67])
+    bx = fig.add_axes([0.700, 0.20, 0.280, 0.67])
 
     # ---- (a) three-process-model drift: what a shift does without any XR effect ----------
     clock = np.linspace(WAKE_H, WAKE_H + 24.0, 800)
     alert = tpm_alertness(clock)
     ax.axhline(TPM["threshold"], color=MUTED, lw=0.7, ls=(0, (3, 2)), zorder=1)
-    ax.text(WAKE_H + 0.3, TPM["threshold"] - 0.55, "model sleepiness threshold (7)", fontsize=5.0,
+    ax.text(WAKE_H + 0.3, TPM["threshold"] - 0.55, "model sleepiness threshold (7)", fontsize=5.9,
             color=INK2, ha="left", va="top")
     sessions = [("Day session", 8.0, NEUTRAL_FILL), ("Night session", 22.0, GRID)]
     for name, st, col in sessions:
@@ -274,7 +287,7 @@ def figure2_protocol() -> None:
         a0, a1 = float(tpm_alertness(st)), float(tpm_alertness(st + SESSION_H))
         ax.plot([st, st + SESSION_H], [a0, a1], ls="none", marker="o", ms=3.2, color=INK, zorder=4)
         ax.text(st + SESSION_H / 2, 15.6, f"{name}\n{_hhmm(st)}\u2013{_hhmm(st + SESSION_H)}\n"
-                f"\u0394 = {a1 - a0:+.1f}".replace("-", "\u2212"), ha="center", va="top", fontsize=5.2, color=INK)
+                f"\u0394 = {a1 - a0:+.1f}".replace("-", "\u2212"), ha="center", va="top", fontsize=6.0, color=INK)
     ax.plot(clock, alert, color=INK, lw=1.3, zorder=3)
     xt = [7, 11, 15, 19, 23, 27, 31]
     ax.set_xticks(xt)
@@ -282,11 +295,11 @@ def figure2_protocol() -> None:
     ax.set_xlim(WAKE_H, WAKE_H + 24.0)
     ax.set_ylim(3.0, 16.0)
     ax.set_yticks([4, 7, 10, 13, 16])
-    ax.set_ylabel("predicted alertness (TPM points, 1\u201321 scale)", fontsize=5.8)
-    ax.set_xlabel("clock time after waking at 07:00 (no nap)", fontsize=5.8)
+    ax.set_ylabel("predicted alertness (TPM points, 1\u201321 scale)", fontsize=6.5)
+    ax.set_xlabel("clock time after waking at 07:00 (no nap)", fontsize=6.5)
     for sp in ("top", "right"):
         ax.spines[sp].set_visible(False)
-    ax.set_title("(a) Alertness change over an 8-h session with no XR effect", fontsize=6.4, loc="left",
+    ax.set_title("(a) Alertness change over an 8-h session with no XR effect", fontsize=7.2, loc="left",
                  color=INK, weight="bold")
 
     # ---- (b) sampling schedule -------------------------------------------------------------
@@ -307,7 +320,7 @@ def figure2_protocol() -> None:
             size = {"micro": 8, "hourly": 12}.get(r["id"], 14)
             bx.scatter(tt, np.full_like(tt, y), s=size, marker=marker, color=INK, edgecolor="white",
                        linewidth=0.35, zorder=3)
-        bx.text(-0.95, y, short[r["id"]], ha="right", va="center", fontsize=5.3, color=INK)
+        bx.text(-0.95, y, short[r["id"]], ha="right", va="center", fontsize=6.0, color=INK)
     bx.axvspan(SHIFT_LEN_H, SHIFT_LEN_H + POST_LEN_H, facecolor="none", edgecolor=GRID,
                hatch="////", lw=0, zorder=0)
     bx.set_yticks([])
@@ -315,11 +328,11 @@ def figure2_protocol() -> None:
     bticks = [0, 2, 4, 6, 8, 9.5]
     bx.set_xticks(bticks)
     bx.set_xticklabels(_clock_labels(bticks))
-    bx.set_xlim(-0.75, SHIFT_LEN_H + POST_LEN_H + 0.15)
+    bx.set_xlim(-0.75, SHIFT_LEN_H + POST_LEN_H + 0.55)
     for s in ("top", "right", "left"):
         bx.spines[s].set_visible(False)
-    bx.set_xlabel("identical clock times in XR and matched control", fontsize=5.8)
-    fig.text(0.468, 0.925, "(b) Minimal S3 core protocol: what is sampled, when (night shift)", fontsize=6.4, color=INK,
+    bx.set_xlabel("identical clock times in XR and matched control", fontsize=6.5)
+    fig.text(0.455, 0.925, "(b) Minimal S3 core protocol, showing what is sampled and when", fontsize=7.2, color=INK,
              weight="bold", ha="left", va="center")
 
     _save(fig, "fig2_protocol")
@@ -463,7 +476,7 @@ PLAIN = {"pre-post, XR only": "XR session only (before vs. after)",
 
 
 def figure3_confound(conf: pd.DataFrame) -> None:
-    fig = plt.figure(figsize=(7.05, 2.15))
+    fig = plt.figure(figsize=(TXT_W, 2.15))
     ax = fig.add_axes([0.06, 0.19, 0.42, 0.68])
     bx = fig.add_axes([0.60, 0.19, 0.38, 0.68])
     starts = np.arange(8.0, 23.01, 0.25)
@@ -473,42 +486,47 @@ def figure3_confound(conf: pd.DataFrame) -> None:
     ds = np.arange(17.0, 23.01, 0.25)
     d_day = tpm_alertness(ds + 8.0, 14.5) - tpm_alertness(ds, 14.5)
     ax.plot(ds, d_day, color=SICK, lw=1.3, ls=(0, (3, 1, 1, 1)), label="8 h session after day sleep (wake 14:30)")
-    ax.legend(fontsize=5.0, frameon=False, loc="lower left", handlelength=2.2)
+    ax.legend(fontsize=5.9, frameon=False, loc="lower left", handlelength=2.2)
     ax.axhline(0, color=BASELINE, lw=0.7)
     ax.set_xlim(8, 23.3)
     ax.set_xticks([8, 10, 12, 14, 16, 18, 20, 22])
     ax.set_xticklabels([_hhmm(t) for t in [8, 10, 12, 14, 16, 18, 20, 22]])
-    ax.set_xlabel("session start (wake 07:00, no nap)", fontsize=5.8)
-    ax.set_ylabel("change in alertness (TPM points)", fontsize=5.8)
-    ax.set_title("(a) Drift with no XR effect, by start time and length", fontsize=6.2, color=INK, loc="left",
+    ax.set_xlabel("session start (wake 07:00, no nap)", fontsize=6.5)
+    ax.set_ylabel("change in alertness (TPM points)", fontsize=6.5)
+    ax.set_title("(a) Drift with no XR effect, by start time and length", fontsize=7.2, color=INK, loc="left",
                  weight="bold")
-    # (b) estimates of a true XR effect of -1
+    # (b) estimates of a true XR effect of -1. A legend identifies the two estimators, so
+    # the axis carries only the shift labels and panel (b) stays clear of panel (a).
     shifts = list(dict.fromkeys(conf["shift"]))
     y = 0
     yt, yl = [], []
     for sh in shifts:
+        y_first = y
         for est, col, mk in (("pre-post, XR only", SLEEPY, "s"), ("difference-in-differences", SICK, "o")):
             r = conf[(conf["shift"] == sh) & (conf.estimator == est)].iloc[0]
             bx.errorbar(r["mean"], y, xerr=[[r["mean"] - r.lo], [r.hi - r["mean"]]], fmt=mk, color=col, ms=3.2,
-                        elinewidth=1.0, capsize=1.5)
-            bx.text(r.hi + 0.2, y, f"{r['mean']:+.1f}".replace("-", "\u2212"), ha="left", va="center", fontsize=4.8, color=col)
-            yt.append(y)
-            yl.append(f"{sh}\n{PLAIN[est]}")
+                        elinewidth=1.0, capsize=1.5, label=PLAIN[est] if y_first == 0 else None)
+            bx.text(r.hi + 0.25, y, f"{r['mean']:+.1f}".replace("-", "\u2212"), ha="left", va="center",
+                    fontsize=5.7, color=col)
             y -= 1
-        y -= 0.6
+        yt.append(y_first - 0.5)
+        yl.append(sh.replace(" ", "\n", 1))
+        y -= 1.8
     bx.axvline(XR_TRUE_EFFECT, color=INK, lw=0.8, ls=(0, (3, 2)))
-    bx.text(XR_TRUE_EFFECT - 0.15, 0.75, "true XR effect", ha="right", va="bottom", fontsize=4.8, color=INK)
+    bx.text(XR_TRUE_EFFECT - 0.2, 0.9, "true XR effect", ha="right", va="bottom", fontsize=5.7, color=INK)
+    bx.legend(fontsize=5.7, frameon=False, loc="lower left", bbox_to_anchor=(-0.015, -0.04),
+              handletextpad=0.4, borderpad=0.2, labelspacing=0.3)
     bx.set_yticks(yt)
-    bx.set_yticklabels(yl, fontsize=4.6)
-    bx.set_ylim(y + 0.4, 1.3)
+    bx.set_yticklabels(yl, fontsize=6.0, linespacing=1.2)
+    bx.set_ylim(y - 0.2, 1.5)
     bx.set_xlim(-7.5, 2.0)
-    bx.set_xlabel("estimated XR effect over 8 h (TPM points)", fontsize=5.8)
-    bx.set_title("(b) What each estimator would report", fontsize=6.2, color=INK, loc="left", weight="bold")
+    bx.set_xlabel("estimated XR effect over 8 h (TPM points)", fontsize=6.5)
+    bx.set_title("(b) What each estimator would report", fontsize=7.2, color=INK, loc="left", weight="bold")
     for a in (ax, bx):
         a.grid(color=GRID, lw=0.5)
         for sp in ("top", "right"):
             a.spines[sp].set_visible(False)
-        a.tick_params(labelsize=5.2, length=2)
+        a.tick_params(labelsize=5.9, length=2)
     _save(fig, "fig3_confound")
 
 
